@@ -9,7 +9,7 @@ on:
 
 jobs:
   build-metal-ipa:
-    runs-on: macos-15
+    runs-on: macos-14
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -23,6 +23,11 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-ios
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "rust-metal-ios -> target"
 
       - name: Build Rust + Metal unsigned IPA
         run: bash scripts/build-rust-metal-ipa.sh
