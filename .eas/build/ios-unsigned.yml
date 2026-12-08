@@ -1,0 +1,18 @@
+build:
+  name: Aola Metal unsigned native IPA
+  steps:
+    - eas/checkout
+    - run:
+        name: Install Rust and build unsigned Rust+Metal iOS IPA
+        command: |
+          set -euo pipefail
+          if [ -f aola-metal-src.zip ]; then
+            unzip -o aola-metal-src.zip
+            chmod +x scripts/build-rust-metal-ipa.sh
+          fi
+          if ! command -v cargo >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable --profile minimal
+            export PATH="$HOME/.cargo/bin:$PATH"
+          fi
+          bash scripts/build-rust-metal-ipa.sh
+    - eas/find_and_upload_build_artifacts
