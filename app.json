@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "奥拉星Metal引擎",
+    "slug": "aola-metal-ios",
+    "version": "5.0.0",
+    "platforms": [
+      "ios"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.aola.metal",
+      "buildNumber": "19"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "f45211dd-7f91-4cb3-af89-d195ea0f8b4d"
+      }
+    }
+  }
+}
