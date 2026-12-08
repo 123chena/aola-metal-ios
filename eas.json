@@ -1,0 +1,18 @@
+{
+  "cli": {
+    "version": ">= 14.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "ios-unsigned": {
+      "withoutCredentials": true,
+      "ios": {
+        "config": "ios-unsigned.yml",
+        "scheme": "AolaMetal",
+        "buildConfiguration": "Release",
+        "image": "latest",
+        "applicationArchivePath": "releases/aola-metal-unsigned.ipa"
+      }
+    }
+  }
+}
