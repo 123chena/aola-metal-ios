@@ -15,4 +15,6 @@ build:
             export PATH="$HOME/.cargo/bin:$PATH"
           fi
           bash scripts/build-rust-metal-ipa.sh
+          mkdir -p ios/build
+          cp releases/aola-metal-unsigned.ipa ios/build/aola-metal-unsigned.ipa
     - eas/find_and_upload_build_artifacts
